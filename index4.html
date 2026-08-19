@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supermarket Bill Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #166534;
+            margin-bottom: 25px;
+        }
+
+        .product {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #f9fafb;
+        }
+
+        .product h3 {
+            color: #166534;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #9ca3af;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #15803d;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #ecfdf5;
+            border: 2px solid #86efac;
+            border-radius: 8px;
+        }
+
+        #result h2 {
+            color: #166534;
+            text-align: center;
+        }
+
+        .result-item {
+            font-size: 18px;
+            margin: 12px 0;
+        }
+
+        .final {
+            font-size: 22px;
+            font-weight: bold;
+            color: #166534;
+            border-top: 2px solid #86efac;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Supermarket Bill Calculator</h1>
+
+        <!-- Product 1 -->
+        <div class="product">
+
+            <h3>Product 1</h3>
+
+            <div class="form-group">
+                <label for="quantity1">Quantity:</label>
+
+                <input type="number"
+                       id="quantity1"
+                       min="1"
+                       placeholder="Enter quantity">
+            </div>
+
+            <div class="form-group">
+                <label for="price1">Unit Price (₹):</label>
+
+                <input type="number"
+                       id="price1"
+                       min="0"
+                       step="0.01"
+                       placeholder="Enter unit price">
+            </div>
+
+        </div>
+
+
+        <!-- Product 2 -->
+        <div class="product">
+
+            <h3>Product 2</h3>
+
+            <div class="form-group">
+                <label for="quantity2">Quantity:</label>
+
+                <input type="number"
+                       id="quantity2"
+                       min="1"
+                       placeholder="Enter quantity">
+            </div>
+
+            <div class="form-group">
+                <label for="price2">Unit Price (₹):</label>
+
+                <input type="number"
+                       id="price2"
+                       min="0"
+                       step="0.01"
+                       placeholder="Enter unit price">
+            </div>
+
+        </div>
+
+
+        <!-- Product 3 -->
+        <div class="product">
+
+            <h3>Product 3</h3>
+
+            <div class="form-group">
+                <label for="quantity3">Quantity:</label>
+
+                <input type="number"
+                       id="quantity3"
+                       min="1"
+                       placeholder="Enter quantity">
+            </div>
+
+            <div class="form-group">
+                <label for="price3">Unit Price (₹):</label>
+
+                <input type="number"
+                       id="price3"
+                       min="0"
+                       step="0.01"
+                       placeholder="Enter unit price">
+            </div>
+
+        </div>
+
+
+        <!-- Calculate Button -->
+        <button onclick="calculateBill()">
+            Calculate Bill
+        </button>
+
+
+        <!-- Result -->
+        <div id="result">
+
+            <h2>Bill Summary</h2>
+
+            <div class="result-item">
+                <strong>Product 1 Amount:</strong>
+                ₹<span id="amount1">0</span>
+            </div>
+
+            <div class="result-item">
+                <strong>Product 2 Amount:</strong>
+                ₹<span id="amount2">0</span>
+            </div>
+
+            <div class="result-item">
+                <strong>Product 3 Amount:</strong>
+                ₹<span id="amount3">0</span>
+            </div>
+
+            <div class="result-item">
+                <strong>Total Amount:</strong>
+                ₹<span id="total">0</span>
+            </div>
+
+            <div class="result-item">
+                <strong>Discount:</strong>
+                ₹<span id="discount">0</span>
+            </div>
+
+            <div class="result-item final">
+                Final Payable Amount:
+                ₹<span id="finalAmount">0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // User-defined function
+        function calculateBill() {
+
+            // Get quantity and price of Product 1
+            let quantity1 =
+                Number(document.getElementById("quantity1").value);
+
+            let price1 =
+                Number(document.getElementById("price1").value);
+
+
+            // Get quantity and price of Product 2
+            let quantity2 =
+                Number(document.getElementById("quantity2").value);
+
+            let price2 =
+                Number(document.getElementById("price2").value);
+
+
+            // Get quantity and price of Product 3
+            let quantity3 =
+                Number(document.getElementById("quantity3").value);
+
+            let price3 =
+                Number(document.getElementById("price3").value);
+
+
+            // Validate input values
+            if (
+                quantity1 <= 0 || price1 < 0 ||
+                quantity2 <= 0 || price2 < 0 ||
+                quantity3 <= 0 || price3 < 0
+            ) {
+                alert("Please enter valid quantity and price.");
+                return;
+            }
+
+
+            // Calculate individual product amounts
+            let amount1 = quantity1 * price1;
+
+            let amount2 = quantity2 * price2;
+
+            let amount3 = quantity3 * price3;
+
+
+            // Calculate total bill
+            let total = amount1 + amount2 + amount3;
+
+
+            // Discount variable
+            let discount = 0;
+
+
+            // Apply 10% discount if total exceeds ₹2000
+            if (total > 2000) {
+
+                discount = total * 0.10;
+
+            }
+
+
+            // Calculate final payable amount
+            let finalAmount = total - discount;
+
+
+            // Display individual amounts
+            document.getElementById("amount1").innerHTML =
+                amount1.toFixed(2);
+
+            document.getElementById("amount2").innerHTML =
+                amount2.toFixed(2);
+
+            document.getElementById("amount3").innerHTML =
+                amount3.toFixed(2);
+
+
+            // Display total
+            document.getElementById("total").innerHTML =
+                total.toFixed(2);
+
+
+            // Display discount
+            document.getElementById("discount").innerHTML =
+                discount.toFixed(2);
+
+
+            // Display final amount
+            document.getElementById("finalAmount").innerHTML =
+                finalAmount.toFixed(2);
+
+
+            // Show result section
+            document.getElementById("result").style.display =
+                "block";
+        }
+
+    </script>
+
+</body>
+
+</html>

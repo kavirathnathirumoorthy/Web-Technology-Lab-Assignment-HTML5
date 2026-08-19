@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Grade Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 25px;
+        }
+
+        .subject {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #eef4ff;
+            border-radius: 8px;
+            display: none;
+        }
+
+        #result h2 {
+            color: #1e3a8a;
+        }
+
+        .result-item {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Grade Calculator</h1>
+
+        <!-- Subject 1 -->
+        <div class="subject">
+            <label for="mark1">Subject 1 Mark:</label>
+            <input type="number" id="mark1" min="0" max="100"
+                   placeholder="Enter mark">
+        </div>
+
+        <!-- Subject 2 -->
+        <div class="subject">
+            <label for="mark2">Subject 2 Mark:</label>
+            <input type="number" id="mark2" min="0" max="100"
+                   placeholder="Enter mark">
+        </div>
+
+        <!-- Subject 3 -->
+        <div class="subject">
+            <label for="mark3">Subject 3 Mark:</label>
+            <input type="number" id="mark3" min="0" max="100"
+                   placeholder="Enter mark">
+        </div>
+
+        <!-- Subject 4 -->
+        <div class="subject">
+            <label for="mark4">Subject 4 Mark:</label>
+            <input type="number" id="mark4" min="0" max="100"
+                   placeholder="Enter mark">
+        </div>
+
+        <!-- Subject 5 -->
+        <div class="subject">
+            <label for="mark5">Subject 5 Mark:</label>
+            <input type="number" id="mark5" min="0" max="100"
+                   placeholder="Enter mark">
+        </div>
+
+        <!-- Calculate Button -->
+        <button onclick="calculateGrade()">
+            Calculate Result
+        </button>
+
+
+        <!-- Result -->
+        <div id="result">
+
+            <h2>Student Result</h2>
+
+            <div class="result-item">
+                <strong>Total:</strong>
+                <span id="total"></span>
+            </div>
+
+            <div class="result-item">
+                <strong>Average:</strong>
+                <span id="average"></span>
+            </div>
+
+            <div class="result-item">
+                <strong>Grade:</strong>
+                <span id="grade"></span>
+            </div>
+
+            <div class="result-item">
+                <strong>Status:</strong>
+                <span id="status"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // User-defined function
+        function calculateGrade() {
+
+            // Array to store five subject marks
+            let marks = [];
+
+            // Iteration statement
+            for (let i = 1; i <= 5; i++) {
+
+                // Get mark from input
+                let mark = Number(
+                    document.getElementById("mark" + i).value
+                );
+
+                // Validate the mark
+                if (mark < 0 || mark > 100 || isNaN(mark)) {
+
+                    alert(
+                        "Please enter valid marks between 0 and 100."
+                    );
+
+                    return;
+                }
+
+                // Store mark in array
+                marks.push(mark);
+            }
+
+
+            // Calculate total
+            let total = 0;
+
+            for (let i = 0; i < marks.length; i++) {
+                total = total + marks[i];
+            }
+
+
+            // Calculate average
+            let average = total / 5;
+
+
+            // Variable for grade
+            let grade;
+
+
+            // Selection statement
+            if (average >= 90) {
+                grade = "A+";
+            }
+            else if (average >= 80) {
+                grade = "A";
+            }
+            else if (average >= 70) {
+                grade = "B";
+            }
+            else if (average >= 60) {
+                grade = "C";
+            }
+            else if (average >= 50) {
+                grade = "D";
+            }
+            else {
+                grade = "F";
+            }
+
+
+            // Pass/Fail calculation
+            let status;
+
+            /*
+             * Student must score at least 40
+             * in every subject to pass.
+             */
+            let passed = true;
+
+            for (let i = 0; i < marks.length; i++) {
+
+                if (marks[i] < 40) {
+                    passed = false;
+                    break;
+                }
+            }
+
+
+            if (passed) {
+                status = "PASS";
+            }
+            else {
+                status = "FAIL";
+            }
+
+
+            // Display results
+            document.getElementById("total").innerHTML =
+                total + " / 500";
+
+            document.getElementById("average").innerHTML =
+                average.toFixed(2);
+
+            document.getElementById("grade").innerHTML =
+                grade;
+
+            document.getElementById("status").innerHTML =
+                status;
+
+            // Make result section visible
+            document.getElementById("result").style.display =
+                "block";
+        }
+
+    </script>
+
+</body>
+
+</html>

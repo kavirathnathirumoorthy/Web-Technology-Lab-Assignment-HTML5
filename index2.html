@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FashionHub - Online Fashion Store</title>
+
+    <style>
+
+        /* =========================
+           GENERAL STYLING
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f5;
+            color: #333;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        header {
+            background: linear-gradient(135deg, #8e2de2, #4a00e0);
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+
+        .hero {
+            min-height: 450px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.4),
+                    rgba(0, 0, 0, 0.4)
+                ),
+                url("https://images.unsplash.com/photo-1445205170230-053b83016050")
+                center/cover;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .hero-content {
+            animation: slideUp 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 15px;
+
+            /* Text Effect */
+            text-shadow: 3px 3px 5px black;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background-color: #ff4081;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+
+            /* Animation */
+            transition: transform 0.3s;
+        }
+
+        .shop-btn:hover {
+            transform: scale(1.1);
+            background-color: #e91e63;
+        }
+
+        /* =========================
+           ANIMATION
+        ========================== */
+
+        @keyframes slideUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* =========================
+           SECTION TITLE
+        ========================== */
+
+        .section-title {
+            text-align: center;
+            margin: 40px 0 25px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #4a00e0;
+
+            /* Text Effect */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title p {
+            margin-top: 8px;
+            color: #666;
+        }
+
+        /* =========================
+           MULTIPLE COLUMN LAYOUT
+        ========================== */
+
+        .products {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+
+            /* Multiple columns */
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+        /* =========================
+           PRODUCT CARD
+        ========================== */
+
+        .product-card {
+            background-color: white;
+
+            /* Border */
+            border: 2px solid #eee;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 4px 10px rgba(0, 0, 0, 0.1);
+
+            transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+
+            box-shadow:
+                0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 18px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .price {
+            color: #e91e63;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .buy-btn {
+            display: inline-block;
+
+            background-color: #4a00e0;
+            color: white;
+
+            padding: 10px 20px;
+
+            border-radius: 20px;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background-color: #8e2de2;
+        }
+
+        /* =========================
+           OFFER SECTION
+        ========================== */
+
+        .offer {
+            width: 90%;
+            margin: 50px auto;
+
+            padding: 50px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff4081,
+                    #8e2de2
+                );
+
+            color: white;
+
+            border: 3px solid white;
+
+            border-radius: 15px;
+
+            animation: pulse 2s infinite;
+        }
+
+        .offer h2 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .offer p {
+            font-size: 20px;
+        }
+
+        /* Offer Animation */
+
+        @keyframes pulse {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+        /* =========================
+           FEATURES
+        ========================== */
+
+        .features {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .feature {
+            background-color: white;
+
+            padding: 30px;
+
+            text-align: center;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: #8e2de2;
+        }
+
+        .feature h3 {
+            color: #4a00e0;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #666;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background-color: #222;
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            .products {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .features {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .offer {
+                padding: 30px 15px;
+            }
+
+            .offer h2 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <div class="logo">
+            FashionHub
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#products">Products</a>
+            <a href="#offers">Offers</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Discover Your Style
+            </h1>
+
+            <p>
+                Latest fashion trends for every occasion
+            </p>
+
+            <a href="#products" class="shop-btn">
+                Shop Now
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PRODUCTS SECTION
+    ========================== -->
+
+    <section id="products">
+
+        <div class="section-title">
+
+            <h2>
+                Trending Collection
+            </h2>
+
+            <p>
+                Explore our latest fashion products
+            </p>
+
+        </div>
+
+
+        <!-- Multiple Column Layout -->
+
+        <div class="products">
+
+            <!-- Product 1 -->
+
+            <div class="product-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3"
+                    alt="Fashion Dress">
+
+                <div class="product-info">
+
+                    <h3>
+                        Elegant Dress
+                    </h3>
+
+                    <p>
+                        Stylish dress for special occasions.
+                    </p>
+
+                    <div class="price">
+                        ₹1,499
+                    </div>
+
+                    <a href="#" class="buy-btn">
+                        Buy Now
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 2 -->
+
+            <div class="product-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3"
+                    alt="Fashion Jacket">
+
+                <div class="product-info">
+
+                    <h3>
+                        Casual Jacket
+                    </h3>
+
+                    <p>
+                        Comfortable and trendy jacket.
+                    </p>
+
+                    <div class="price">
+                        ₹1,999
+                    </div>
+
+                    <a href="#" class="buy-btn">
+                        Buy Now
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 3 -->
+
+            <div class="product-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d"
+                    alt="Fashion Collection">
+
+                <div class="product-info">
+
+                    <h3>
+                        Summer Collection
+                    </h3>
+
+                    <p>
+                        Fresh and comfortable summer wear.
+                    </p>
+
+                    <div class="price">
+                        ₹999
+                    </div>
+
+                    <a href="#" class="buy-btn">
+                        Buy Now
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Product 4 -->
+
+            <div class="product-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b"
+                    alt="Shopping Fashion">
+
+                <div class="product-info">
+
+                    <h3>
+                        Trendy Outfit
+                    </h3>
+
+                    <p>
+                        Modern outfit for everyday style.
+                    </p>
+
+                    <div class="price">
+                        ₹1,299
+                    </div>
+
+                    <a href="#" class="buy-btn">
+                        Buy Now
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         OFFER SECTION
+    ========================== -->
+
+    <section id="offers">
+
+        <div class="offer">
+
+            <h2>
+                🎉 Special Offer!
+            </h2>
+
+            <p>
+                Get up to 50% OFF on selected fashion products.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FEATURES
+    ========================== -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>
+                Why Choose Us?
+            </h2>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature">
+
+                <h3>
+                    🚚 Fast Delivery
+                </h3>
+
+                <p>
+                    Get your favorite fashion products
+                    delivered quickly.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>
+                    🔒 Secure Payment
+                </h3>
+
+                <p>
+                    Safe and secure payment options
+                    for every purchase.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>
+                    ⭐ Quality Products
+                </h3>
+
+                <p>
+                    High-quality products selected
+                    specially for you.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer id="contact">
+
+        <p>
+            <strong>FashionHub</strong>
+        </p>
+
+        <p>
+            Your style, your choice.
+        </p>
+
+        <p>
+            © 2026 FashionHub. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
